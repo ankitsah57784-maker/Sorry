@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Aarohi 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:    #F43F7F;
+    --blush:   #FFB3CC;
+    --lavender:#C084FC;
+    --lilac:   #EDE9FE;
+    --cream:   #FFF5F8;
+    --deep:    #1E0A16;
+    --gold:    #FBBF24;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--deep);
+  }
+
+  /* ── FLOATING HEARTS BG ── */
+  #hearts-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .bg-heart {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) scale(0.6) rotate(-15deg); opacity: 0; }
+    10%  { opacity: 0.35; }
+    90%  { opacity: 0.2; }
+    100% { transform: translateY(-10vh) scale(1) rotate(15deg); opacity: 0; }
+  }
+
+  /* ── SCENES WRAPPER ── */
+  #app { position: relative; z-index: 1; }
+
+  /* SCENE BASE */
+  .scene {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem 1rem;
+    transition: opacity 0.8s ease;
+  }
+  .scene.hidden { display: none; }
+
+  /* ══════════════════════════
+     SCENE 1 – TITLE
+  ══════════════════════════ */
+  #s1 { background: linear-gradient(160deg, #FFF0F6 0%, #F3E8FF 100%); }
+
+  .girl-wrap {
+    position: relative;
+    width: 180px; height: 280px;
+    margin-bottom: 1.5rem;
+    animation: gentleBob 3s ease-in-out infinite;
+  }
+  @keyframes gentleBob {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+
+  /* SVG girl */
+  .girl-svg { width: 100%; height: 100%; }
+
+  /* sad tear drop */
+  .tear {
+    position: absolute;
+    left: 78px; top: 112px;
+    width: 8px; height: 12px;
+    background: #93C5FD;
+    border-radius: 50% 50% 80% 80%;
+    animation: tearFall 2s ease-in infinite;
+    opacity: 0;
+  }
+  .tear2 { left: 95px; animation-delay: 0.7s; }
+  @keyframes tearFall {
+    0%   { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(30px); opacity: 0; }
+  }
+
+  .title-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 8vw, 4rem);
+    color: var(--rose);
+    text-align: center;
+    line-height: 1.1;
+    animation: popIn 0.8s cubic-bezier(.36,1.8,.5,1) both;
+  }
+  .title-text span { color: var(--lavender); }
+
+  @keyframes popIn {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+    color: #7C3A6A;
+    margin-top: .6rem;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: .04em;
+    animation: fadeSlide .9s .3s both;
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .btn-start {
+    margin-top: 2rem;
+    padding: .9rem 2.6rem;
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.15rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 24px #F43F7F55;
+    transition: transform .2s, box-shadow .2s;
+    animation: fadeSlide 1s .6s both;
+  }
+  .btn-start:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 30px #F43F7F77; }
+
+  /* ══════════════════════════
+     SCENE 2 – SORRY LETTER
+  ══════════════════════════ */
+  #s2 { background: linear-gradient(160deg, #FFF0F6 0%, #EDE9FE 100%); }
+
+  .letter-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.2rem 2.4rem;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 12px 48px #C084FC33, 0 2px 8px #F43F7F22;
+    border: 2px solid #F9A8D4;
+    animation: cardReveal .7s cubic-bezier(.36,1.5,.5,1) both;
+  }
+  @keyframes cardReveal {
+    from { transform: scale(.7) rotate(-4deg); opacity: 0; }
+    to   { transform: scale(1) rotate(0deg);  opacity: 1; }
+  }
+
+  .letter-header {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--rose);
+    text-align: center;
+    margin-bottom: 1.2rem;
+  }
+  .sorry-lines { list-style: none; }
+  .sorry-lines li {
+    display: flex; align-items: flex-start; gap: .7rem;
+    font-size: 1rem;
+    color: #4A1035;
+    line-height: 1.55;
+    padding: .7rem 0;
+    border-bottom: 1px dashed #F9A8D4;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity .5s, transform .5s;
+  }
+  .sorry-lines li.show { opacity: 1; transform: translateX(0); }
+  .sorry-lines li:last-child { border-bottom: none; }
+  .sorry-lines li .icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+
+  .letter-footer {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--lavender);
+    text-align: right;
+    margin-top: 1rem;
+  }
+
+  .btn-next {
+    margin-top: 1.6rem;
+    padding: .8rem 2.2rem;
+    background: linear-gradient(135deg, #F43F7F, #C084FC);
+    color: #fff;
+    border: none; border-radius: 50px;
+    font-size: 1rem; font-family: 'Nunito', sans-serif; font-weight: 700;
+    cursor: pointer; display: block; margin-left: auto; margin-right: auto;
+    box-shadow: 0 4px 18px #C084FC44;
+    transition: transform .2s;
+    opacity: 0;
+    animation: fadeSlide .6s 2.5s forwards;
+  }
+  .btn-next:hover { transform: scale(1.05); }
+
+  /* ══════════════════════════
+     SCENE 3 – CHOICES
+  ══════════════════════════ */
+  #s3 { background: linear-gradient(160deg, #EDE9FE 0%, #FFF0F6 100%); }
+
+  .question {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    color: var(--rose);
+    text-align: center;
+    margin-bottom: 2rem;
+    animation: popIn .7s both;
+  }
+
+  .choice-wrap {
+    display: flex; flex-direction: column; gap: 1rem;
+    width: 100%; max-width: 380px;
+  }
+  .btn-yes {
+    padding: 1rem;
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+    color: #fff; border: none; border-radius: 50px;
+    font-size: 1.1rem; font-family: 'Nunito', sans-serif; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 18px #22C55E44;
+    transition: transform .2s;
+    animation: fadeSlide .6s .2s both;
+  }
+  .btn-yes:hover { transform: scale(1.05); }
+
+  /* NO button runs away! */
+  .btn-no {
+    padding: 1rem;
+    background: #F1F5F9;
+    color: #94A3B8; border: none; border-radius: 50px;
+    font-size: 1.1rem; font-family: 'Nunito', sans-serif; font-weight: 700;
+    cursor: pointer;
+    transition: transform .1s;
+    animation: fadeSlide .6s .4s both;
+    position: relative;
+  }
+
+  /* ══════════════════════════
+     SCENE 4 – CELEBRATION
+  ══════════════════════════ */
+  #s4 { background: linear-gradient(160deg, #FFF0F6, #EDE9FE, #FFF0F6); }
+
+  .celebration-girl {
+    width: 180px; height: 280px;
+    animation: happyBounce .5s ease-in-out infinite alternate;
+    margin-bottom: 1rem;
+  }
+  @keyframes happyBounce {
+    from { transform: translateY(0) rotate(-3deg); }
+    to   { transform: translateY(-14px) rotate(3deg); }
+  }
+
+  .celebrate-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    color: var(--rose);
+    text-align: center;
+    animation: popIn .7s both;
+  }
+  .celebrate-sub {
+    font-size: 1.05rem; color: #6B3A5B;
+    text-align: center; margin-top: .5rem; font-weight: 600;
+    animation: fadeSlide .7s .2s both;
+  }
+
+  /* confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 14px;
+    top: -20px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+    z-index: 999;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── PROGRESS DOTS ── */
+  .dots {
+    display: flex; gap: .5rem;
+    margin-bottom: 1.6rem;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #E2B8CC;
+    transition: background .4s, transform .4s;
+  }
+  .dot.active { background: var(--rose); transform: scale(1.3); }
+  .dot.done   { background: var(--lavender); }
+
+  /* ── HEART BURST ── */
+  .heart-burst {
+    position: fixed; pointer-events: none; z-index: 9999;
+    font-size: 1.6rem;
+    animation: burst .8s ease-out forwards;
+  }
+  @keyframes burst {
+    0%   { transform: scale(0) translateY(0); opacity: 1; }
+    60%  { transform: scale(1.4) translateY(-40px); opacity: 1; }
+    100% { transform: scale(0.6) translateY(-80px); opacity: 0; }
+  }
+
+  /* scroll reveal helper */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div id="hearts-bg"></div>
+
+<div id="app">
+
+  <!-- ══ SCENE 1: TITLE ══ -->
+  <section class="scene" id="s1">
+    <div class="dots">
+      <div class="dot active" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+      <div class="dot" id="d4"></div>
+    </div>
+
+    <!-- Sad girl SVG -->
+    <div class="girl-wrap">
+      <svg class="girl-svg" viewBox="0 0 180 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hair -->
+        <ellipse cx="90" cy="68" rx="48" ry="50" fill="#3D1A1A"/>
+        <path d="M45 80 Q30 140 35 200" stroke="#3D1A1A" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M135 80 Q150 140 145 200" stroke="#3D1A1A" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <!-- Hair highlight -->
+        <path d="M68 35 Q78 25 95 32" stroke="#6B3030" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Face -->
+        <ellipse cx="90" cy="90" rx="38" ry="42" fill="#FDDCB5"/>
+        <!-- Blush -->
+        <ellipse cx="68" cy="100" rx="10" ry="6" fill="#FFB3CC" opacity="0.6"/>
+        <ellipse cx="112" cy="100" rx="10" ry="6" fill="#FFB3CC" opacity="0.6"/>
+        <!-- Sad eyes -->
+        <ellipse cx="76" cy="84" rx="7" ry="8" fill="#fff"/>
+        <ellipse cx="104" cy="84" rx="7" ry="8" fill="#fff"/>
+        <ellipse cx="76" cy="86" rx="4.5" ry="5" fill="#3D1A1A"/>
+        <ellipse cx="104" cy="86" rx="4.5" ry="5" fill="#3D1A1A"/>
+        <!-- Sad eyebrows -->
+        <path d="M68 74 Q76 70 84 73" stroke="#3D1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M96 73 Q104 70 112 74" stroke="#3D1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Sad mouth -->
+        <path d="M80 108 Q90 103 100 108" stroke="#C0826A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Body – dress -->
+        <path d="M52 130 Q55 125 90 128 Q125 125 128 130 L138 220 Q90 235 42 220 Z" fill="#F43F7F"/>
+        <!-- Dress detail -->
+        <path d="M70 135 Q90 142 110 135" stroke="#FF6FA8" stroke-width="2" fill="none"/>
+        <!-- Arms down sad -->
+        <path d="M55 135 Q38 160 42 185" stroke="#FDDCB5" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M125 135 Q142 160 138 185" stroke="#FDDCB5" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <!-- Legs -->
+        <rect x="70" y="215" width="18" height="50" rx="9" fill="#FDDCB5"/>
+        <rect x="92" y="215" width="18" height="50" rx="9" fill="#FDDCB5"/>
+        <!-- Shoes -->
+        <ellipse cx="79" cy="267" rx="14" ry="8" fill="#3D1A1A"/>
+        <ellipse cx="101" cy="267" rx="14" ry="8" fill="#3D1A1A"/>
+      </svg>
+      <div class="tear"></div>
+      <div class="tear tear2"></div>
+    </div>
+
+    <h1 class="title-text">Dear <span>Aarohi</span>,<br>I'm So Sorry 💕</h1>
+    <p class="subtitle">A heartfelt apology, just for you ✨</p>
+    <button class="btn-start" onclick="goTo(2)">Read My Apology →</button>
+  </section>
+
+  <!-- ══ SCENE 2: SORRY LETTER ══ -->
+  <section class="scene hidden" id="s2">
+    <div class="dots">
+      <div class="dot done" id="d1b"></div>
+      <div class="dot active" id="d2b"></div>
+      <div class="dot" id="d3b"></div>
+      <div class="dot" id="d4b"></div>
+    </div>
+
+    <div class="letter-card">
+      <div class="letter-header">💌 My Apology Letter</div>
+      <ul class="sorry-lines" id="sorryList">
+        <li><span class="icon">🌸</span><span>Aarohi, I'm truly sorry for hurting you. Your feelings matter more to me than anything else in this world.</span></li>
+        <li><span class="icon">💔</span><span>I hate that my words or actions caused you pain. You deserve only kindness, and I failed to give you that. I'm deeply ashamed of it.</span></li>
+        <li><span class="icon">🌙</span><span>I have thought about this every single day. Every night I close my eyes, I replay the moment and wish I had chosen differently.</span></li>
+        <li><span class="icon">✨</span><span>You are one of the most special people in my life. Losing your smile felt like losing the sun — and I never want to feel that way again.</span></li>
+        <li><span class="icon">🤍</span><span>I promise to be more careful, more patient, and more understanding — because you deserve someone who puts in that effort every day.</span></li>
+        <li><span class="icon">🌺</span><span>Please give me a chance to make it right, Aarohi. I will spend every moment proving that your trust in me was never misplaced.</span></li>
+      </ul>
+      <div class="letter-footer">— Yours, with love 💕</div>
+    </div>
+
+    <button class="btn-next" id="nextBtn2" onclick="goTo(3)">Will you forgive me? →</button>
+  </section>
+
+  <!-- ══ SCENE 3: CHOICE ══ -->
+  <section class="scene hidden" id="s3">
+    <div class="dots">
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+
+    <!-- Girl with puppy eyes -->
+    <div class="girl-wrap" style="margin-bottom:1.2rem">
+      <svg class="girl-svg" viewBox="0 0 180 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hair -->
+        <ellipse cx="90" cy="68" rx="48" ry="50" fill="#3D1A1A"/>
+        <path d="M45 80 Q30 140 35 200" stroke="#3D1A1A" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M135 80 Q150 140 145 200" stroke="#3D1A1A" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M68 35 Q78 25 95 32" stroke="#6B3030" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Face -->
+        <ellipse cx="90" cy="90" rx="38" ry="42" fill="#FDDCB5"/>
+        <!-- Blush big -->
+        <ellipse cx="65" cy="102" rx="12" ry="7" fill="#FFB3CC" opacity="0.7"/>
+        <ellipse cx="115" cy="102" rx="12" ry="7" fill="#FFB3CC" opacity="0.7"/>
+        <!-- Big puppy eyes -->
+        <ellipse cx="76" cy="85" rx="9" ry="10" fill="#fff"/>
+        <ellipse cx="104" cy="85" rx="9" ry="10" fill="#fff"/>
+        <ellipse cx="76" cy="87" rx="6" ry="7" fill="#3D1A1A"/>
+        <ellipse cx="104" cy="87" rx="6" ry="7" fill="#3D1A1A"/>
+        <!-- Shine -->
+        <circle cx="79" cy="84" r="2.5" fill="#fff"/>
+        <circle cx="107" cy="84" r="2.5" fill="#fff"/>
+        <!-- Hopeful eyebrows -->
+        <path d="M68 73 Q76 68 84 71" stroke="#3D1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M96 71 Q104 68 112 73" stroke="#3D1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Gentle smile -->
+        <path d="M80 106 Q90 114 100 106" stroke="#C0826A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Hands clasped (praying) -->
+        <path d="M55 135 Q45 175 55 185" stroke="#FDDCB5" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M125 135 Q135 175 125 185" stroke="#FDDCB5" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <!-- Joined hands at centre -->
+        <ellipse cx="90" cy="183" rx="22" ry="14" fill="#FDDCB5"/>
+        <!-- Body -->
+        <path d="M52 130 Q55 125 90 128 Q125 125 128 130 L135 220 Q90 235 45 220 Z" fill="#C084FC"/>
+        <!-- Dress detail -->
+        <path d="M70 135 Q90 142 110 135" stroke="#D8A8FF" stroke-width="2" fill="none"/>
+        <!-- Legs -->
+        <rect x="70" y="215" width="18" height="50" rx="9" fill="#FDDCB5"/>
+        <rect x="92" y="215" width="18" height="50" rx="9" fill="#FDDCB5"/>
+        <ellipse cx="79" cy="267" rx="14" ry="8" fill="#3D1A1A"/>
+        <ellipse cx="101" cy="267" rx="14" ry="8" fill="#3D1A1A"/>
+      </svg>
+    </div>
+
+    <p class="question">Aarohi… will you<br>forgive me? 🥺</p>
+
+    <div class="choice-wrap">
+      <button class="btn-yes" onclick="celebrate()">💚 Yes, I forgive you!</button>
+      <button class="btn-no" id="noBtn" onmouseover="runAway(this)" onclick="runAway(this)">❌ No</button>
+    </div>
+  </section>
+
+  <!-- ══ SCENE 4: CELEBRATION ══ -->
+  <section class="scene hidden" id="s4">
+    <div class="dots">
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+    </div>
+
+    <!-- Happy girl SVG -->
+    <div class="celebration-girl">
+      <svg viewBox="0 0 180 280" xmlns="http://www.w3.org/2000/svg" width="180" height="280">
+        <!-- Hair -->
+        <ellipse cx="90" cy="68" rx="48" ry="50" fill="#3D1A1A"/>
+        <path d="M45 80 Q30 140 35 200" stroke="#3D1A1A" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M135 80 Q150 140 145 200" stroke="#3D1A1A" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M68 35 Q78 25 95 32" stroke="#6B3030" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Face -->
+        <ellipse cx="90" cy="90" rx="38" ry="42" fill="#FDDCB5"/>
+        <!-- Big blush -->
+        <ellipse cx="65" cy="103" rx="12" ry="7" fill="#FFB3CC" opacity="0.75"/>
+        <ellipse cx="115" cy="103" rx="12" ry="7" fill="#FFB3CC" opacity="0.75"/>
+        <!-- Happy eyes (crescent) -->
+        <path d="M67 84 Q76 78 85 84" stroke="#3D1A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M95 84 Q104 78 113 84" stroke="#3D1A1A" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Happy eyebrows -->
+        <path d="M68 74 Q76 69 84 72" stroke="#3D1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M96 72 Q104 69 112 74" stroke="#3D1A1A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Big smile -->
+        <path d="M74 106 Q90 120 106 106" stroke="#C0826A" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Body – pink dress -->
+        <path d="M52 130 Q55 125 90 128 Q125 125 128 130 L138 220 Q90 235 42 220 Z" fill="#F43F7F"/>
+        <path d="M70 135 Q90 142 110 135" stroke="#FF6FA8" stroke-width="2" fill="none"/>
+        <!-- Arms up happy -->
+        <path d="M55 135 Q30 110 35 85" stroke="#FDDCB5" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M125 135 Q150 110 145 85" stroke="#FDDCB5" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <!-- Hands -->
+        <ellipse cx="35" cy="82" rx="10" ry="10" fill="#FDDCB5"/>
+        <ellipse cx="145" cy="82" rx="10" ry="10" fill="#FDDCB5"/>
+        <!-- Star in hands -->
+        <text x="26" y="88" font-size="14" fill="#FBBF24">⭐</text>
+        <text x="136" y="88" font-size="14" fill="#FBBF24">⭐</text>
+        <!-- Legs -->
+        <rect x="70" y="215" width="18" height="50" rx="9" fill="#FDDCB5"/>
+        <rect x="92" y="215" width="18" height="50" rx="9" fill="#FDDCB5"/>
+        <ellipse cx="79" cy="267" rx="14" ry="8" fill="#3D1A1A"/>
+        <ellipse cx="101" cy="267" rx="14" ry="8" fill="#3D1A1A"/>
+      </svg>
+    </div>
+
+    <h2 class="celebrate-title">Yay! Thank You,<br>Aarohi! 🎉💕</h2>
+    <p class="celebrate-sub">You've made me the happiest person alive! ✨</p>
+
+    <div style="margin-top:1.5rem; max-width:400px; text-align:center; background:#fff; border-radius:20px; padding:1.4rem 1.8rem; box-shadow:0 8px 30px #F43F7F22; border:2px solid #F9A8D4; animation: cardReveal .7s both;">
+      <p style="font-family:'Dancing Script',cursive; font-size:1.4rem; color:var(--lavender); margin-bottom:.6rem;">A final promise to you 🌸</p>
+      <p style="font-size:.98rem; color:#4A1035; line-height:1.6; font-weight:600;">"I promise to cherish every moment with you, to always listen before I speak, and to love you the way you truly deserve — endlessly, gently, and with my whole heart. You are my sunshine, Aarohi. ☀️"</p>
+    </div>
+
+    <button class="btn-start" style="margin-top:1.8rem" onclick="restart()">🔄 Play Again</button>
+  </section>
+
+</div>
+
+<script>
+  // ── Background hearts ──
+  const emojiList = ['💕','💖','💗','🌸','✨','💝','🌺','💞','🌷','⭐'];
+  const bg = document.getElementById('hearts-bg');
+  for (let i = 0; i < 25; i++) {
+    const h = document.createElement('div');
+    h.className = 'bg-heart';
+    h.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (0.9 + Math.random() * 1.4) + 'rem';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (Math.random() * 14) + 's';
+    bg.appendChild(h);
+  }
+
+  // ── Scene switcher ──
+  function goTo(n) {
+    document.querySelectorAll('.scene').forEach(s => s.classList.add('hidden'));
+    document.getElementById('s' + n).classList.remove('hidden');
+    window.scrollTo(0,0);
+
+    if (n === 2) animateLetterLines();
+  }
+
+  // ── Animate letter lines ──
+  function animateLetterLines() {
+    const items = document.querySelectorAll('.sorry-lines li');
+    items.forEach((li, i) => {
+      setTimeout(() => li.classList.add('show'), 350 + i * 380);
+    });
+  }
+
+  // ── NO button runs away ──
+  let noMoves = 0;
+  function runAway(btn) {
+    noMoves++;
+    const vw = window.innerWidth - 100;
+    const vh = window.innerHeight - 60;
+    const x = Math.floor(Math.random() * vw);
+    const y = Math.floor(Math.random() * vh);
+    btn.style.position = 'fixed';
+    btn.style.left = x + 'px';
+    btn.style.top  = y + 'px';
+    btn.style.zIndex = 9999;
+    if (noMoves > 4) {
+      btn.style.opacity = '0';
+      btn.style.pointerEvents = 'none';
+    }
+  }
+
+  // ── Celebrate ──
+  function celebrate() {
+    goTo(4);
+    launchConfetti();
+    launchHeartBurst();
+  }
+
+  function launchConfetti() {
+    const colors = ['#F43F7F','#C084FC','#FBBF24','#34D399','#60A5FA','#F9A8D4'];
+    for (let i = 0; i < 100; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+      c.style.animationDelay   = (Math.random() * 1.5) + 's';
+      c.style.transform = 'rotate(' + Math.random()*360 + 'deg)';
+      c.style.width  = (6 + Math.random() * 8) + 'px';
+      c.style.height = (10 + Math.random() * 8) + 'px';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+  }
+
+  function launchHeartBurst() {
+    const emojis = ['💕','💖','💗','✨','🌸','💝'];
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'heart-burst';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = (10 + Math.random() * 80) + 'vw';
+        h.style.top  = (20 + Math.random() * 60) + 'vh';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 900);
+      }, i * 120);
+    }
+  }
+
+  // ── Restart ──
+  function restart() {
+    document.getElementById('noBtn').style.cssText = '';
+    noMoves = 0;
+    document.querySelectorAll('.sorry-lines li').forEach(li => li.classList.remove('show'));
+    document.getElementById('nextBtn2').style.opacity = '0';
+    document.getElementById('nextBtn2').style.animation = 'none';
+    void document.getElementById('nextBtn2').offsetWidth; // reflow
+    document.getElementById('nextBtn2').style.animation = 'fadeSlide .6s 2.5s forwards';
+    goTo(1);
+  }
+</script>
+</body>
+</html>
